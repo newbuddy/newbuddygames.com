@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://newbuddygames.com/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <image:image><image:loc>https://newbuddygames.com/assets/img/tunnel-rider/tunnel-rider-key-art-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://newbuddygames.com/assets/img/tunnel-rider/tunnel-rider-grand-bridge-artwork-1040.webp</image:loc></image:image>
-    <image:image><image:loc>https://newbuddygames.com/assets/img/tunnel-rider/tunnel-rider-neon-night-artwork-1080.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-key-art-1024.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://newbuddygames.com/games/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://newbuddygames.com/games/tunnel-rider/</loc>
@@ -27,11 +27,28 @@
     <image:image><image:loc>https://newbuddygames.com/assets/img/tunnel-rider/tunnel-rider-neon-night-artwork-1080.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://newbuddygames.com/games/focus-circles/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-key-art-1024.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-01-home-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-02-follow-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-03-motion-lab-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-04-color-chaos-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-05-mind-storm-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-06-result-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-07-daily-720.webp</image:loc></image:image>
+    <image:image><image:loc>https://newbuddygames.com/assets/img/focus-circles/focus-circles-08-worlds-720.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://newbuddygames.com/privacy/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://newbuddygames.com/games/tunnel-rider/privacy/</loc>
     <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://newbuddygames.com/games/focus-circles/privacy/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
