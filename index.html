@@ -63,52 +63,113 @@
 </script>
 <style>
   .hero { position: relative; overflow: hidden; background:
-      radial-gradient(52vw 52vw at 78% 46%, rgba(18, 62, 134, 0.5), transparent 70%),
-      radial-gradient(30vw 30vw at 90% 90%, rgba(124, 108, 255, 0.16), transparent 70%), var(--bg); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 56px; align-items: center;
-                min-height: min(calc(100svh - var(--header-h)), 860px); padding-top: 40px; padding-bottom: 56px; }
-  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 6.6vw, 104px); line-height: 0.92; letter-spacing: -0.025em; margin: 0 0 26px; }
-  .hero h1 em { color: var(--cyan); }
-  .hero .lede { margin-bottom: 30px; max-width: 34ch; }
-  .featured { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; max-width: 460px; }
-  .featured a { display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 16px;
-                border: 1px solid var(--line); background: rgba(12, 26, 46, 0.55); text-decoration: none; color: var(--text); transition: border-color .2s, background .2s; }
-  .featured a:hover { border-color: var(--line-strong); background: rgba(16, 35, 61, 0.8); color: var(--text); }
-  .featured img { width: 48px; height: 48px; border-radius: 12px; }
-  .featured b { display: block; color: var(--ink); font-size: 16px; line-height: 1.2; }
-  .featured small { font-size: 13px; color: var(--muted); }
-  .featured .arrow { color: var(--cyan); font-weight: 800; }
+      radial-gradient(46vw 40vw at 72% 42%, rgba(24, 84, 210, 0.55), transparent 70%),
+      radial-gradient(26vw 26vw at 96% 12%, rgba(124, 92, 255, 0.22), transparent 70%),
+      radial-gradient(40vw 30vw at 10% 0%, rgba(20, 52, 120, 0.35), transparent 70%),
+      linear-gradient(180deg, #050B1F, #06102A 60%, #050A1C); }
+  .hero::after { content: ""; position: absolute; left: 45%; right: 0; bottom: 0; height: 26%; pointer-events: none; opacity: .55;
+                 background: linear-gradient(180deg, transparent, rgba(6, 14, 36, 0.9)),
+                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200 L0 150 L90 90 L160 130 L260 40 L340 110 L420 70 L520 140 L600 80 L700 120 L800 50 L900 110 L1000 80 L1000 200Z' fill='%23142a5c'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+  .hero .wrap { position: relative; z-index: 1; max-width: 1680px; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr); gap: 32px 24px; align-items: center;
+                min-height: min(calc(100svh - var(--header-h)), 860px); padding-top: 48px; padding-bottom: 56px; }
 
-  /* collage: art-directed, every card has a fixed slot */
-  .collage { position: relative; aspect-ratio: 1 / 0.9; width: 100%; max-width: 680px; justify-self: end; }
-  .c { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); margin: 0; rotate: var(--r, 0deg); display: block; color: inherit; text-decoration: none; }
-  .c .frame { display: block; position: relative; border-radius: 20px; overflow: hidden; background: var(--panel);
-              box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.07); transition: box-shadow .3s, scale .3s; }
-  .c img { width: 100%; height: auto; }
-  .c .cap { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-            color: #fff; background: rgba(5, 10, 20, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); max-width: calc(100% - 20px); line-height: 1.3; }
-  .c .cap.top { bottom: auto; top: 10px; left: auto; right: 10px; }
-  .c .cap i { font-style: normal; color: var(--cyan-soft); opacity: .8; }
-  a.c:hover .frame, a.c:focus-visible .frame { scale: 1.025; box-shadow: 0 34px 70px -12px rgba(0, 0, 0, 0.8), 0 0 0 2px var(--cyan); }
-  a.c:focus-visible { outline: none; }
-  .c-main .frame { border-radius: 24px; }
-  .c-fc .frame { border-radius: 16px; }
-  .coin { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); aspect-ratio: 1; border-radius: 50%;
-          background: radial-gradient(circle at 35% 30%, #FFF3B0, #FFC93C 45%, #D98200); box-shadow: 0 0 0 4px rgba(255,255,255,.28) inset, 0 12px 26px rgba(0,0,0,.5); }
+  .site-header .wrap { max-width: 1680px; }
+  .hero .eyebrow { display: flex; white-space: nowrap; align-items: center; gap: 18px; letter-spacing: .26em; color: #2EC4FF; margin-bottom: 18px; }
+  .hero .eyebrow::after { content: ""; flex: 0 1 160px; height: 1px; background: linear-gradient(90deg, rgba(46, 196, 255, .7), rgba(46, 196, 255, .15)); }
+  .hero h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(54px, 5.4vw, 96px); line-height: 1.04; white-space: nowrap; letter-spacing: -0.035em; margin: 0 0 30px; color: #fff; }
+  .hero h1 .l2 { position: relative; display: inline-block; font-style: italic; font-weight: 900; padding-right: .08em; }
+  .hero h1 em { font-style: italic; background: linear-gradient(180deg, #3FD0FF 0%, #1E9BFF 55%, #1660F0 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+                filter: drop-shadow(0 6px 18px rgba(30, 140, 255, .35)); padding-right: .06em; }
+  .hero h1 .swoosh { position: absolute; left: 18%; right: -4%; bottom: -0.2em; width: 86%; height: .32em; pointer-events: none; }
+  .hero .lede { margin-bottom: 34px; max-width: 600px; color: #CBD8EE; font-size: clamp(17px, 1.55vw, 26px); line-height: 1.5; }
+
+  .hero .btn-row { gap: 22px; }
+  .hero .btn { min-height: 64px; border-radius: 22px; font-size: 18px; font-weight: 700; padding: 12px 22px; gap: 14px; }
+  .btn-hero { color: #fff; background: linear-gradient(180deg, #2BB8FF, #1574F0); box-shadow: 0 10px 30px -6px rgba(24, 130, 255, .65), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  .btn-hero:hover { color: #fff; filter: brightness(1.08); }
+  .btn-hero .ring { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .9); margin-left: 2px; }
+  .btn-outline { color: #fff; border: 1.5px solid rgba(255, 255, 255, .55); background: rgba(5, 12, 30, .35); padding: 12px 28px; }
+  .btn-outline:hover { color: #fff; border-color: #fff; }
+
+  .featured { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; max-width: 600px; }
+  .featured a { display: grid; grid-template-columns: 96px 1fr auto; gap: 24px; align-items: center; padding: 0 22px 0 0; border-radius: 18px; overflow: hidden;
+                border: 1px solid rgba(80, 140, 255, .32); background: linear-gradient(90deg, rgba(14, 30, 72, .75), rgba(8, 18, 46, .6)); text-decoration: none; color: var(--text);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); transition: border-color .2s, background .2s; }
+  .featured a:hover { border-color: rgba(46, 196, 255, .7); background: linear-gradient(90deg, rgba(18, 40, 96, .85), rgba(10, 24, 60, .7)); color: var(--text); }
+  .featured img { width: 96px; height: 86px; object-fit: cover; border-radius: 16px; border: 2px solid rgba(80, 150, 255, .55); }
+  .featured b { display: block; color: #fff; font-size: 22px; font-weight: 700; line-height: 1.2; margin-bottom: 4px; }
+  .featured small { display: flex; align-items: center; gap: 8px; font-size: 16px; color: #CBD8EE; }
+  .featured .arrow { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .85); color: #fff; }
+
+  /* stage: two tilted game screens circled by glowing orbits and balls */
+  .stage { position: relative; width: calc(100% + var(--gutter)); aspect-ratio: 1 / 0.8; justify-self: end; margin-right: calc(var(--gutter) * -1); }
+  .stage .orbits { position: absolute; inset: -6% -10% -4% -14%; width: 124%; height: 110%; pointer-events: none; overflow: visible; }
+  .stage .orbits.front { z-index: 3; }
+  .screen { position: absolute; display: block; text-decoration: none; color: inherit; transform-style: preserve-3d; }
+  .screen .frame { display: block; position: relative; overflow: hidden; transition: box-shadow .3s; }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .screen-fc { z-index: 2; left: 18%; top: 7%; width: 76%; transform: perspective(1300px) rotateY(-16deg) rotateX(6deg) rotateZ(-7deg); }
+  .screen-fc .frame { aspect-ratio: 2.25 / 1; border-radius: 46px; padding: 12px; background: linear-gradient(140deg, #1A2540, #04070F 40%, #0B1428);
+                      box-shadow: 0 0 0 2px rgba(120, 190, 255, .55), 0 0 34px 4px rgba(40, 140, 255, .55), 0 40px 70px -10px rgba(0, 0, 0, .8); }
+  .screen-fc .frame img { border-radius: 32px; }
+  .screen-fc .frame::before { content: ""; position: absolute; z-index: 1; left: 14px; top: 50%; width: 6px; height: 46px; translate: 0 -50%; border-radius: 4px; background: #04070F; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+  .screen-fc .frame::after, .screen-tr .frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+                      background: linear-gradient(115deg, rgba(255, 255, 255, .16), transparent 28%, transparent 70%, rgba(255, 255, 255, .06)); }
+  .screen-tr { z-index: 2; left: 22%; top: 54%; width: 71%; transform: perspective(1300px) rotateY(-18deg) rotateX(8deg) rotateZ(-5deg); }
+  .screen-tr .frame { aspect-ratio: 1280 / 520; border-radius: 22px; background: #0B1428;
+                      box-shadow: 0 0 0 2px rgba(120, 190, 255, .5), 0 0 30px 2px rgba(40, 140, 255, .5), 0 40px 70px -10px rgba(0, 0, 0, .8); }
+  a.screen:hover .frame, a.screen:focus-visible .frame { box-shadow: 0 0 0 3px #2EC4FF, 0 0 44px 8px rgba(46, 196, 255, .6), 0 40px 70px -10px rgba(0, 0, 0, .8); }
+  a.screen:focus-visible { outline: none; }
+
+  .ball { position: absolute; z-index: var(--z, 1); left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--s) * 1%); aspect-ratio: 1; border-radius: 50%;
+          background: radial-gradient(circle at 34% 28%, #fff 0 4%, var(--hi) 14%, var(--c) 52%, var(--lo) 100%);
+          box-shadow: 0 0 24px 2px color-mix(in srgb, var(--c) 55%, transparent), 0 14px 26px rgba(0, 0, 0, .45); }
+  .b-blue { --hi: #9EE6FF; --c: #1A8CFF; --lo: #0A2E9A; }
+  .b-pink { --hi: #FFB3EE; --c: #F01FB4; --lo: #6E0659; }
+  .b-purple { --hi: #E2B8FF; --c: #9A2BE8; --lo: #3A0A78; }
+  .b-green { --hi: #C6FFB0; --c: #2BC92B; --lo: #0B5A12; }
+  .b-gold { --hi: #FFF2B0; --c: #FFB21E; --lo: #B35A00; }
+  .spark { position: absolute; z-index: 3; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--s) * 1%); aspect-ratio: 1; pointer-events: none;
+           background: radial-gradient(circle, #fff 0 6%, rgba(160, 220, 255, .9) 10%, transparent 40%); }
+  .spark::before, .spark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 6%; translate: -50% -50%; border-radius: 50%;
+           background: radial-gradient(closest-side, #fff, rgba(150, 210, 255, .7) 35%, transparent); }
+  .spark::after { rotate: 90deg; }
+
   @media (prefers-reduced-motion: no-preference) {
-    .js .c, .js .coin { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 90ms + 100ms); }
-    .c .frame { animation: float var(--t, 7s) ease-in-out infinite alternate; }
+    .js .screen, .js .ball { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 90ms + 100ms); }
+    .ball { animation: rise .9s cubic-bezier(.2,.8,.2,1) both, bob var(--t, 6s) ease-in-out 1s infinite alternate !important; }
+    .screen .frame { animation: float var(--t, 8s) ease-in-out infinite alternate; }
     @keyframes rise { from { opacity: 0; translate: 0 26px; } }
-    @keyframes float { to { translate: 0 -7px; } }
+    @keyframes float { to { translate: 0 -8px; } }
+    @keyframes bob { from { translate: 0 0; } to { translate: 0 -10px; } }
   }
 
+  @media (max-width: 1440px) {
+    .hero .btn-row { gap: 14px; }
+    .hero .btn { min-height: 56px; font-size: 16px; padding: 10px 16px; gap: 10px; }
+    .hero .btn-outline { padding: 10px 18px; }
+    .featured b { font-size: 19px; }
+    .featured small { font-size: 14px; }
+  }
   @media (max-width: 860px) {
     .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding-top: 36px; padding-bottom: 48px; }
-    .hero h1 { font-size: clamp(56px, 16vw, 88px); }
-    .collage { justify-self: center; max-width: 520px; }
-    .c { rotate: calc(var(--r, 0deg) * .6); }
-    .c .cap { font-size: 10px; left: 7px; bottom: 7px; padding: 3px 8px; }
-    .c .frame { animation: none; }
+    .hero h1 { font-size: clamp(44px, 13vw, 84px); white-space: normal; }
+    .hero .eyebrow { white-space: normal; letter-spacing: .2em; }
+    .hero .eyebrow::after { display: none; }
+    .stage { justify-self: center; width: 100%; max-width: 560px; margin: 0; }
+    .featured a { grid-template-columns: 76px 1fr auto; gap: 16px; padding-right: 14px; }
+    .featured img { width: 76px; height: 70px; }
+    .featured .arrow { width: 32px; height: 32px; }
+    .screen-fc .frame { border-radius: 26px; padding: 7px; }
+    .screen-fc .frame img { border-radius: 20px; }
+    .screen-tr .frame { border-radius: 14px; }
+    .screen .frame { animation: none; }
+  }
+  @media (max-width: 480px) {
+    .hero .btn-row .btn { flex: 1 1 100%; }
+    .featured a { gap: 12px; }
+    .featured b { font-size: 17px; }
+    .featured small { font-size: 13px; gap: 6px; }
   }
 
   /* games */
@@ -186,31 +247,53 @@
   <div class="wrap">
     <div>
       <span class="eyebrow">Independent mobile game studio</span>
-      <h1 id="hero-title">Small games.<br><em>Big</em> feel.</h1>
+      <h1 id="hero-title">Small games.<br><span class="l2"><em>Big</em> feel.<svg class="swoosh" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#FF8A1F" stop-opacity="0"/><stop offset=".35" stop-color="#FFB21E"/><stop offset=".8" stop-color="#FFD84A"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></linearGradient></defs><path d="M2 34 C120 16 260 6 398 4 C270 14 150 26 40 38 Z" fill="url(#sw)"/></svg></span></h1>
       <p class="lede">Independent mobile games made for quick breaks, satisfying challenges, and one more round.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/games/tunnel-rider/">Explore Tunnel Rider</a>
-        <a class="btn btn-ghost" href="/games/">See all games</a>
+        <a class="btn btn-hero" href="#games"><svg aria-hidden="true" width="30" height="22" viewBox="0 0 30 22" fill="currentColor"><path fill-rule="evenodd" d="M8 1h14a8 8 0 0 1 7.6 5.5l.3 1A10 10 0 0 1 30 10v4.5a6.5 6.5 0 0 1-11.3 4.4L17.5 17.5h-5l-1.2 1.4A6.5 6.5 0 0 1 0 14.5V10a10 10 0 0 1 .1-2.5l.3-1A8 8 0 0 1 8 1zm-.5 5.5v2.6H5v2.3h2.5V14h2.3v-2.6h2.6V9.1H9.8V6.5zM21.5 6.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm3 3.1a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm-6 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm3 3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg>Explore Our Games<span class="ring" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a class="btn btn-outline" href="/games/"><svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1.5 10S6.5 1.5 15 1.5 28.5 10 28.5 10 23.5 18.5 15 18.5 1.5 10 1.5 10z"/><circle cx="15" cy="10" r="4.2"/></svg>See all games</a>
       </div>
       <ul class="featured" aria-label="Our games">
-        <li><a href="/games/tunnel-rider/"><img src="/assets/img/tunnel-rider/tunnel-rider-thumb-144.webp" alt="" width="48" height="48"><span><b>Tunnel Rider</b><small>Android &middot; Out now on Google Play</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-        <li><a href="/games/focus-circles/"><img src="/assets/img/focus-circles/focus-circles-thumb-144.webp" alt="" width="48" height="48"><span><b>Focus Circles</b><small>Android &middot; Coming soon to Google Play</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/games/tunnel-rider/"><img src="/assets/img/tunnel-rider/tunnel-rider-thumb-144.webp" alt="" width="96" height="86"><span><b>Tunnel Rider</b><small><svg class="play" aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l8.6 8L1 17z" fill="#00D7FE"/><path d="M1 1l11.2 6.2L9.6 9z" fill="#00F076"/><path d="M1 17l11.2-6.2L9.6 9z" fill="#FF3A44"/><path d="M12.2 7.2L15.4 9l-3.2 1.8L9.6 9z" fill="#FFD400"/></svg>Out now on Google Play</small></span><span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+        <li><a href="/games/focus-circles/"><img src="/assets/img/focus-circles/focus-circles-hero-thumb-192.webp" alt="" width="96" height="86"><span><b>Focus Circles</b><small><svg class="play" aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M1 1l8.6 8L1 17z" fill="#00D7FE"/><path d="M1 1l11.2 6.2L9.6 9z" fill="#00F076"/><path d="M1 17l11.2-6.2L9.6 9z" fill="#FF3A44"/><path d="M12.2 7.2L15.4 9l-3.2 1.8L9.6 9z" fill="#FFD400"/></svg>Coming soon to Google Play</small></span><span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
       </ul>
     </div>
 
-    <div class="collage" role="group" aria-label="Artwork and screenshots from our games">
-      <figure class="c" style="--x:40;--y:0;--w:58;--r:2.5deg;--d:1;--t:8s">
-        <span class="frame"><img src="/assets/img/tunnel-rider/tunnel-rider-grand-bridge-artwork-480.webp" srcset="/assets/img/tunnel-rider/tunnel-rider-grand-bridge-artwork-320.webp 320w, /assets/img/tunnel-rider/tunnel-rider-grand-bridge-artwork-480.webp 480w, /assets/img/tunnel-rider/tunnel-rider-grand-bridge-artwork-800.webp 800w" sizes="(max-width: 860px) min(54vw, 300px), 400px" width="800" height="450" alt="Tunnel Rider artwork of the Grand Bridge stage: a rider leaves a steel tunnel onto a red suspension bridge" loading="lazy" decoding="async"><figcaption class="cap top">Grand Bridge <i>&middot; Artwork</i></figcaption></span>
-      </figure>
-      <a class="c c-fc" href="/games/focus-circles/" style="--x:0;--y:3;--w:41;--r:-3deg;--d:3;--t:8.5s">
-        <span class="frame"><img src="/assets/img/focus-circles/focus-circles-key-art-480.webp" srcset="/assets/img/focus-circles/focus-circles-key-art-480.webp 480w, /assets/img/focus-circles/focus-circles-key-art-720.webp 720w, /assets/img/focus-circles/focus-circles-key-art-1024.webp 1024w" sizes="(max-width: 860px) min(42vw, 230px), 300px" width="1024" height="512" alt="Focus Circles key art: the Focus Circles logo and the line Find your focus, beside a glowing gold ball locked in a crosshair while coloured balls stream past" loading="eager" decoding="async"></span>
+    <div class="stage" role="group" aria-label="Our games: Focus Circles and Tunnel Rider">
+      <svg class="orbits" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="orb-a" x1="0" x2="1"><stop offset="0" stop-color="#2EC4FF" stop-opacity="0"/><stop offset=".3" stop-color="#2EC4FF"/><stop offset=".7" stop-color="#6A8CFF"/><stop offset="1" stop-color="#B06BFF" stop-opacity=".2"/></linearGradient>
+          <linearGradient id="orb-b" x1="0" x2="1"><stop offset="0" stop-color="#FFB21E" stop-opacity="0"/><stop offset=".5" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF8A1F" stop-opacity=".1"/></linearGradient>
+          <filter id="orb-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g filter="url(#orb-glow)" fill="none" vector-effect="non-scaling-stroke">
+          <ellipse cx="56" cy="36" rx="46" ry="16" transform="rotate(-14 56 36)" stroke="url(#orb-a)" stroke-width=".7"/>
+          <ellipse cx="56" cy="38" rx="42" ry="13" transform="rotate(-10 56 38)" stroke="url(#orb-a)" stroke-width=".35" opacity=".7"/>
+          <ellipse cx="58" cy="72" rx="46" ry="15" transform="rotate(-12 58 72)" stroke="url(#orb-a)" stroke-width=".7"/>
+          <ellipse cx="58" cy="74" rx="40" ry="11" transform="rotate(-9 58 74)" stroke="url(#orb-b)" stroke-width=".5" opacity=".8"/>
+        </g>
+      </svg>
+      <a class="screen screen-fc" href="/games/focus-circles/" style="--d:0;--t:9s">
+        <span class="frame"><img src="/assets/img/focus-circles/focus-circles-key-art-720.webp" srcset="/assets/img/focus-circles/focus-circles-key-art-480.webp 480w, /assets/img/focus-circles/focus-circles-key-art-720.webp 720w, /assets/img/focus-circles/focus-circles-key-art-1024.webp 1024w" sizes="(max-width: 860px) 80vw, 560px" width="1024" height="512" alt="Focus Circles: the Focus Circles logo and the line Find your focus, beside a glowing gold ball locked in a crosshair while coloured balls stream past" loading="eager" decoding="async" fetchpriority="high"></span>
       </a>
-      <figure class="c" style="--x:2;--y:64;--w:58;--r:-2deg;--d:2;--t:9s">
-        <span class="frame"><img src="/assets/img/tunnel-rider/tunnel-rider-neon-night-artwork-480.webp" srcset="/assets/img/tunnel-rider/tunnel-rider-neon-night-artwork-320.webp 320w, /assets/img/tunnel-rider/tunnel-rider-neon-night-artwork-480.webp 480w, /assets/img/tunnel-rider/tunnel-rider-neon-night-artwork-800.webp 800w" sizes="(max-width: 860px) min(54vw, 300px), 400px" width="800" height="450" alt="Tunnel Rider artwork of the Neon Night stage: a rider on a neon-lit tunnel platform under a full moon" loading="lazy" decoding="async"><figcaption class="cap">Neon Night <i>&middot; Artwork</i></figcaption></span>
-      </figure>
-      <a class="c c-main" href="/games/tunnel-rider/" style="--x:2;--y:28;--w:96;--r:-1.5deg;--d:0;--t:10s">
-        <span class="frame"><img src="/assets/img/tunnel-rider/tunnel-rider-key-art-720.webp" srcset="/assets/img/tunnel-rider/tunnel-rider-key-art-480.webp 480w, /assets/img/tunnel-rider/tunnel-rider-key-art-720.webp 720w, /assets/img/tunnel-rider/tunnel-rider-key-art-960.webp 960w, /assets/img/tunnel-rider/tunnel-rider-key-art-1280.webp 1280w" sizes="(max-width: 860px) min(88vw, 500px), 640px" width="1280" height="462" alt="Tunnel Rider key art: a rider on a blue dirt bike leaps off a cliff beside the Tunnel Rider logo" loading="eager" decoding="async" fetchpriority="high"><span class="cap">Tunnel Rider <i>&middot; Explore the game</i></span></span>
+      <a class="screen screen-tr" href="/games/tunnel-rider/" style="--d:2;--t:10s">
+        <span class="frame"><img src="/assets/img/tunnel-rider/tunnel-rider-key-art-720.webp" srcset="/assets/img/tunnel-rider/tunnel-rider-key-art-480.webp 480w, /assets/img/tunnel-rider/tunnel-rider-key-art-720.webp 720w, /assets/img/tunnel-rider/tunnel-rider-key-art-960.webp 960w, /assets/img/tunnel-rider/tunnel-rider-key-art-1280.webp 1280w" sizes="(max-width: 860px) 75vw, 540px" width="1280" height="462" alt="Tunnel Rider: a rider on a blue dirt bike leaps off a cliff beside the Tunnel Rider logo and the line One bike, endless fun" loading="eager" decoding="async"></span>
       </a>
+      <svg class="orbits front" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <g filter="url(#orb-glow)" fill="none">
+          <path d="M14 46 C 30 52, 70 44, 98 30" stroke="url(#orb-a)" stroke-width=".6" opacity=".85"/>
+          <path d="M16 86 C 40 90, 80 80, 104 64" stroke="url(#orb-b)" stroke-width=".7" opacity=".9"/>
+        </g>
+      </svg>
+      <span class="ball b-blue"   aria-hidden="true" style="--x:21;--y:3;--s:9;--d:3;--t:6s"></span>
+      <span class="ball b-purple" aria-hidden="true" style="--x:42;--y:5;--s:3.2;--d:4;--t:5s"></span>
+      <span class="ball b-purple" aria-hidden="true" style="--x:91;--y:4;--s:8.5;--d:5;--t:7s"></span>
+      <span class="ball b-pink"   aria-hidden="true" style="--x:5;--y:30;--s:8.5;--d:4;--t:6.5s;--z:3"></span>
+      <span class="ball b-gold"   aria-hidden="true" style="--x:0;--y:51;--s:10;--d:5;--t:7.5s;--z:3"></span>
+      <span class="ball b-green"  aria-hidden="true" style="--x:9;--y:65;--s:8;--d:6;--t:6s;--z:3"></span>
+      <span class="ball b-gold"   aria-hidden="true" style="--x:80;--y:77;--s:19;--d:6;--t:8s;--z:3"></span>
+      <span class="ball b-purple" aria-hidden="true" style="--x:38;--y:90;--s:6;--d:7;--t:5.5s;--z:3"></span>
+      <span class="spark" aria-hidden="true" style="--x:34;--y:-6;--s:12"></span>
     </div>
   </div>
 </section>
