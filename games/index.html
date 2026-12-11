@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  gtag("consent", "default", { analytics_storage: "denied", region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"], wait_for_update: 500 });
+  try { var c = localStorage.getItem("nbg-consent"); if (c === "granted" || c === "denied") gtag("consent", "update", { analytics_storage: c }); } catch (e) {}
+  gtag("js", new Date());
+  gtag("config", "G-6KTBV197ZJ", /[?&]nbg_debug/.test(location.search) ? { debug_mode: true } : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6KTBV197ZJ"></script>
+<script src="/assets/js/analytics.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games | NewBuddy Games</title>
 <meta name="description" content="Games from NewBuddy Games, an independent mobile studio: Tunnel Rider, a 2D motorcycle arcade game on Google Play, and Focus Circles, a ball-tracking game on Google Play.">
@@ -195,6 +206,7 @@
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/games/tunnel-rider/privacy/">Tunnel Rider privacy policy</a></li>
           <li><a href="/games/focus-circles/privacy/">Focus Circles privacy policy</a></li>
+          <li><a href="/privacy/#website" data-consent-open>Cookie settings</a></li>
         </ul>
       </nav>
     </div>

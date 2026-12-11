@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  gtag("consent", "default", { analytics_storage: "denied", region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"], wait_for_update: 500 });
+  try { var c = localStorage.getItem("nbg-consent"); if (c === "granted" || c === "denied") gtag("consent", "update", { analytics_storage: c }); } catch (e) {}
+  gtag("js", new Date());
+  gtag("config", "G-6KTBV197ZJ", /[?&]nbg_debug/.test(location.search) ? { debug_mode: true } : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6KTBV197ZJ"></script>
+<script src="/assets/js/analytics.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy | NewBuddy Games</title>
 <meta name="description" content="Privacy at NewBuddy Games: how the newbuddygames.com website handles your information, and links to the privacy policy for each of our games.">
@@ -101,7 +112,7 @@
 
 <article class="policy wrap">
   <h1>Privacy</h1>
-  <p class="updated">Last updated: 13 November 2026</p>
+  <p class="updated">Last updated: 11 December 2026</p>
 
   <h2>Game privacy policies</h2>
   <p>Each NewBuddy game has its own privacy policy that explains what the game stores and how to delete it.</p>
@@ -110,8 +121,11 @@
     <li><a href="/games/focus-circles/privacy/">Focus Circles privacy policy</a></li>
   </ul>
 
-  <h2>This website</h2>
-  <p>newbuddygames.com is a static website. It does not use cookies, analytics, advertising or tracking scripts, and it has no forms or accounts. Fonts and images are served from this website.</p>
+  <h2 id="website">This website</h2>
+  <p>newbuddygames.com uses Google Analytics 4 to understand how people find and use the site: which pages are visited, which social channel or post sent a visitor here, and whether they tap a Google Play button. Google Analytics uses cookies and receives information such as the pages you view, your browser and device type, the site that referred you and your approximate location (country and city, worked out from your IP address; Google Analytics does not store IP addresses). We do not use advertising features, Google signals or ad personalisation, and we never sell data. Analytics data is kept for 14 months.</p>
+  <p><strong>Your choice.</strong> Visitors in Europe (the EEA, the UK and Switzerland) are asked first: until you accept, analytics cookies are not set, and Google receives only cookieless signals without identifiers. Elsewhere, analytics is on by default. Wherever you are, you can accept or decline at any time with <a href="#website" data-consent-open>Cookie settings</a>, also at the bottom of every page. You can also block cookies in your browser or install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
+  <p><strong>Links to Google Play.</strong> Our Google Play buttons carry a short tag describing how you reached the site (for example "tiktok" or "newbuddygames.com"), so Google Play Console can show us which channels bring players. The tag contains no personal information.</p>
+  <p>The site has no forms or accounts. Fonts and images are served from this website.</p>
   <p>The website is hosted on GitHub Pages. Like any web host, GitHub may log technical information such as IP addresses to keep the service secure and working. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
   <p>If you email us, we use your message and email address only to reply to you.</p>
 
@@ -154,6 +168,7 @@
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/games/tunnel-rider/privacy/">Tunnel Rider privacy policy</a></li>
           <li><a href="/games/focus-circles/privacy/">Focus Circles privacy policy</a></li>
+          <li><a href="/privacy/#website" data-consent-open>Cookie settings</a></li>
         </ul>
       </nav>
     </div>
