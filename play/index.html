@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  gtag("consent", "default", { analytics_storage: "denied", region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"], wait_for_update: 500 });
+  try { var c = localStorage.getItem("nbg-consent"); if (c === "granted" || c === "denied") gtag("consent", "update", { analytics_storage: c }); } catch (e) {}
+  gtag("js", new Date());
+  gtag("config", "G-6KTBV197ZJ", /[?&]nbg_debug/.test(location.search) ? { debug_mode: true } : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6KTBV197ZJ"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play our games | NewBuddy Games</title>
+<meta name="description" content="Get Tunnel Rider and Focus Circles free on Google Play.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://newbuddygames.com/play/">
+<meta name="theme-color" content="#050A14">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  /* Link-in-bio page: one tap from a social profile to a game's Google Play listing. */
+  body { min-height: 100svh; background: radial-gradient(80vw 60vw at 50% 0%, rgba(24, 84, 210, .35), transparent 70%), var(--bg); }
+  .links { max-width: 480px; margin: 0 auto; padding: 40px 18px 32px; text-align: center; }
+  .links .logo { width: 190px; height: auto; }
+  .links h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 22px 0 6px; }
+  .links .sub { color: var(--muted); font-size: 16px; margin: 0 0 26px; }
+  .links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .gl { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; padding: 14px; border-radius: 22px; text-align: left;
+        text-decoration: none; color: var(--text); background: var(--panel); border: 1.5px solid var(--line-strong); }
+  .gl:hover { color: var(--text); border-color: var(--cyan); }
+  .gl > span { min-width: 0; }
+  .gl img { width: 76px; height: 76px; border-radius: 18px; }
+  .gl b { display: block; color: #fff; font-size: 20px; line-height: 1.2; }
+  .gl small { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; margin: 2px 0 10px; }
+  .gl .cta { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 15px; color: #050A14; }
+  .gl.tr .cta { background: var(--gold); }
+  .gl.fc .cta { background: #FFC83D; }
+  .links .more { display: inline-block; margin-top: 28px; font-size: 15px; }
+  .links footer { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  .links footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="links">
+  <a href="/"><img class="logo" src="/assets/brand/newbuddy-games-logo.svg" alt="NewBuddy Games" width="190" height="40"></a>
+  <h1>Play our games</h1>
+  <p class="sub">Free on Google Play</p>
+  <ul>
+    <li id="tunnel-rider"><a class="gl tr" href="https://play.google.com/store/apps/details?id=com.newbuddy.tunnelrider">
+      <img src="/assets/img/tunnel-rider/tunnel-rider-icon-192.webp" alt="" width="76" height="76">
+      <span><b>Tunnel Rider</b><small>Jump from tunnel to tunnel, land your tricks, beat every stage.</small>
+        <span class="cta"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Get it on Google Play</span></span>
+    </a></li>
+    <li id="focus-circles"><a class="gl fc" href="https://play.google.com/store/apps/details?id=com.newbuddy.focuscircles">
+      <img src="/assets/img/focus-circles/focus-circles-icon-192.webp" alt="" width="76" height="76">
+      <span><b>Focus Circles</b><small>Follow the gold ball through the shuffle. How focused are you?</small>
+        <span class="cta"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Get it on Google Play</span></span>
+    </a></li>
+  </ul>
+  <a class="more" href="/">More about NewBuddy Games</a>
+  <footer><a href="/privacy/">Privacy</a> · <a href="/privacy/#website" data-consent-open>Cookie settings</a></footer>
+</main>
+</body>
+</html>
